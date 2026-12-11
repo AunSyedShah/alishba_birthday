@@ -18,6 +18,8 @@
       --on-accent: #FFFFFF;
       --border: #E3E6EA;
       --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --success: #166534;
+      --success-bg: #DCFCE7;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
@@ -29,6 +31,8 @@
         --on-accent: #111418;
         --border: #2A2F37;
         --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        --success: #86EFAC;
+        --success-bg: rgba(22, 101, 52, 0.25);
       }
     }
     :root[data-theme="dark"] {
@@ -40,6 +44,8 @@
       --on-accent: #111418;
       --border: #2A2F37;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --success: #86EFAC;
+      --success-bg: rgba(22, 101, 52, 0.25);
     }
 
     * { box-sizing: border-box; }
@@ -130,6 +136,120 @@
     }
     .quote-note { margin: 0; font-size: 15px; color: var(--muted); }
 
+    /* ---- Birthday Feast Section ---- */
+    .feast-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .feast-section[hidden] { display: none; }
+    .feast-header h2 {
+      margin: 0 0 6px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 5vw, 42px);
+      font-weight: 700;
+    }
+    .feast-header p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .meals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+    .meal-card {
+      padding: 28px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .meal-card.unlocked {
+      border-color: var(--accent);
+    }
+    .meal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .meal-tag {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .meal-badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .meal-hint {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .meal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .meal-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+    }
+    .meal-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .meal-error {
+      margin: 0;
+      font-size: 13px;
+      color: #DC2626;
+      min-height: 1.2em;
+    }
+    .meal-reveal {
+      animation: fadeIn 0.4s ease;
+    }
+    .meal-title {
+      margin: 0 0 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .meal-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     button {
       font-family: 'Inter', sans-serif;
@@ -139,6 +259,12 @@
       border-radius: 999px;
       cursor: pointer;
       min-height: 48px;
+    }
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 14px;
+      min-height: 42px;
+      width: 100%;
     }
     .btn-primary { border: 0; background: var(--accent); color: var(--on-accent); }
     .btn-secondary { border: 2px solid var(--border); background: transparent; color: var(--text); }
@@ -171,6 +297,9 @@
       min-height: 48px;
     }
 
+    @media (max-width: 768px) {
+      .meals-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 480px) {
       .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .quote-card { padding: 28px 20px; }
@@ -179,9 +308,9 @@
 </head>
 <body>
 <main>
-  <p class="eyebrow">A little countdown, just for you</p>
+  <p class="eyebrow" id="eyebrow">A little countdown, just for you</p>
   <h1>Alishba Aun</h1>
-  <p class="subtitle">Birthday on <strong>12 December 2026</strong></p>
+  <p class="subtitle" id="subtitle">Birthday on <strong>12 December 2026</strong></p>
 
   <section class="prompt" id="prompt" aria-labelledby="prompt-title" hidden>
     <h2 id="prompt-title">Get a quote every morning</h2>
@@ -192,7 +321,7 @@
     </div>
   </section>
 
-  <section class="countdown" aria-label="Time until the birthday">
+  <section class="countdown" id="countdown-section" aria-label="Time until the birthday">
     <div class="unit"><div class="num" id="days">--</div><div class="label">Days</div></div>
     <div class="unit"><div class="num" id="hours">--</div><div class="label">Hours</div></div>
     <div class="unit"><div class="num" id="minutes">--</div><div class="label">Minutes</div></div>
@@ -202,7 +331,16 @@
   <section class="quote-card" aria-live="polite">
     <p class="quote-date" id="quote-date">Today's quote</p>
     <p class="quote-text" id="quote-text"></p>
-    <p class="quote-note">A new quote arrives every day at 12:00 AM PKT.</p>
+    <p class="quote-note" id="quote-note">A new quote arrives every day at 12:00 AM PKT.</p>
+  </section>
+
+  <!-- Hidden until 12 December 2026 (00:00 PKT) -->
+  <section class="feast-section" id="feast-section" hidden aria-labelledby="feast-heading">
+    <div class="feast-header">
+      <h2 id="feast-heading">Your Birthday Menu</h2>
+      <p>Three surprises are waiting for you today. Solve each riddle to reveal what we are having.</p>
+    </div>
+    <div class="meals-grid" id="meals-grid"></div>
   </section>
 
   <div class="actions">
@@ -214,7 +352,6 @@
 </main>
 
 <script>
-  // One original quote per day, from 13 November to 12 December 2026 (PKT).
   const QUOTES = [
     "Tum meri subah ki pehli khushi ho,\naur har din ko khoobsurat banati ho.",
     "Some people make a room feel like home.\nYou make every place feel like ours.",
@@ -248,16 +385,51 @@
     "Happy Birthday, Alishba.\nTum meri sabse qeemti khushi ho, aaj aur hamesha."
   ];
 
-  const TZ = 'Asia/Karachi';                 // Pakistan Standard Time, UTC+5 (no daylight saving)
+  // ---- BIRTHDAY MEALS (Location & time remain hidden until solved) ----
+  const MEALS = [
+    {
+      id: 'breakfast',
+      label: 'Breakfast',
+      riddle: 'Sooraj nikalne se pehle ka nashta, aur jiska naam sunte hi dimagh mein khushi ka signal daud jaye.',
+      answerHashes: ['96cae9d2238bef8e6a5ffbcc25fe73f0c222fee03171fbb0b55fa3d0816130ce', 'ef3212678e978a045c1e38691b3640f6f230e9ee75d4c93f01d8a444d2d4d4f5', '07969c0b246d72934dc2ff4b8455f7f894ec6f526111e9566e265a1f63b2d19c'],
+      title: 'The Dopamine Cafe (SMCHS)',
+      note: '6:00 AM · Early morning coffee & birthday breakfast—starting your day with pure happiness.'
+    },
+    {
+      id: 'lunch',
+      label: 'Lunch',
+      riddle: 'The king of Karachi feasts—aromatic rice layered with spice and love.',
+      answerHashes: ['8b3e67c5be6cb86e13708bb2a7bb5fc2b2dd940c60bdfdad5b36038625a6c215', '4dbb83c9a20ad362e5adb058769eb1dabe8c688505d0186ca954124d68dd99d9', '069d866fd0a26c6927671c1fea7240d63632e1b8d999cd46be5cb6188e506cc9'],
+      title: 'Special Beef Biryani',
+      note: 'Afternoon feast · Because no real celebration in Karachi is complete without it.'
+    },
+    {
+      id: 'dinner',
+      label: 'Dinner',
+      riddle: 'Our favourite evening spot under the lights—just the two of us.',
+      answerHashes: ['dda209044ad44962b012ececcc2cb2f7efd35c72d22465586e294b6493bc21c1', '0e87632cd46bd4907c516317eb6d81fe0f921a23c7643018f21292894b470681', '4d03f8efcd67865a3766e3c5948d18bf423876fa62c70004810d45e73554cdf5', 'de433ed550a1624a74279aa30c36b52f284426610c014b70022e4c889ebca875', 'aff0f313b5568afc194be9bfc378765a2be4f6dc804b80d226bc71dbc1d825f0'],
+      title: 'Candlelight Birthday Dinner',
+      note: 'Tonight · Get dressed up—everything is taken care of.'
+    }
+  ];
+
+  const TZ = 'Asia/Karachi';
   const PKT_OFFSET_MS = 5 * 60 * 60 * 1000;
-  const START = [2026, 11, 13];             // first quote day (PKT)
-  const BIRTHDAY = [2026, 12, 12];          // birthday (PKT midnight)
+  const START = [2026, 11, 13];
+  const BIRTHDAY = [2026, 12, 12];
   const NOTIFIED_KEY = 'alishba-birthday-last-notified';
+  const UNLOCKED_MEALS_KEY = 'alishba-birthday-unlocked-meals';
 
   const $ = (id) => document.getElementById(id);
   const dayNumber = (y, m, d) => Math.floor(Date.UTC(y, m - 1, d) / 86400000);
 
-  // Today's calendar date in PKT, as [year, month, day].
+  function getStored(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function setStored(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
   function pktToday() {
     const parts = new Intl.DateTimeFormat('en-CA', {
       timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit'
@@ -268,6 +440,15 @@
 
   function pktKey() {
     return pktToday().join('-');
+  }
+
+  function isBirthdayUnlocked() {
+    if (new URLSearchParams(window.location.search).get('preview') === 'birthday') {
+      return true;
+    }
+    const [by, bm, bd] = BIRTHDAY;
+    const target = Date.UTC(by, bm - 1, bd) - PKT_OFFSET_MS;
+    return Date.now() >= target;
   }
 
   function quoteIndex() {
@@ -283,9 +464,97 @@
     $('quote-text').textContent = QUOTES[quoteIndex()];
   }
 
+  // ---- Birthday Feast Logic ------------------------------------------------
+  async function sha256(text) {
+    const data = new TextEncoder().encode(text.trim().toLowerCase());
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(hashBuffer))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+
+  function getUnlockedMeals() {
+    try {
+      return JSON.parse(getStored(UNLOCKED_MEALS_KEY) || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveUnlockedMeal(id) {
+    const current = getUnlockedMeals();
+    if (!current.includes(id)) {
+      current.push(id);
+      setStored(UNLOCKED_MEALS_KEY, JSON.stringify(current));
+    }
+  }
+
+  function renderMeals() {
+    const grid = $('meals-grid');
+    const unlocked = getUnlockedMeals();
+    grid.innerHTML = '';
+
+    MEALS.forEach((meal) => {
+      const isOpen = unlocked.includes(meal.id);
+      const card = document.createElement('article');
+      card.className = 'meal-card' + (isOpen ? ' unlocked' : '');
+
+      if (isOpen) {
+        card.innerHTML = `
+          <div>
+            <div class="meal-top">
+              <span class="meal-tag">${meal.label}</span>
+              <span class="meal-badge">Unlocked</span>
+            </div>
+            <div class="meal-reveal" style="margin-top: 16px;">
+              <h3 class="meal-title">${meal.title}</h3>
+              <p class="meal-desc">${meal.note}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div>
+            <div class="meal-top">
+              <span class="meal-tag">${meal.label}</span>
+            </div>
+            <div style="margin-top: 16px;">
+              <p class="meal-hint">"${meal.riddle}"</p>
+            </div>
+          </div>
+          <form class="meal-form" data-meal-id="${meal.id}">
+            <input type="text" class="meal-input" placeholder="Your answer..." autocomplete="off" required>
+            <button type="submit" class="btn-primary btn-sm">Check Answer</button>
+            <p class="meal-error" aria-live="polite"></p>
+          </form>
+        `;
+
+        const form = card.querySelector('form');
+        const input = card.querySelector('input');
+        const errorEl = card.querySelector('.meal-error');
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const hashedGuess = await sha256(input.value);
+          if (meal.answerHashes.includes(hashedGuess)) {
+            saveUnlockedMeal(meal.id);
+            renderMeals();
+          } else {
+            errorEl.textContent = 'Not quite—read the riddle again!';
+            input.focus();
+          }
+        });
+      }
+
+      grid.appendChild(card);
+    });
+  }
+
+  let feastRendered = false;
+
   function renderCountdown() {
     const [by, bm, bd] = BIRTHDAY;
-    const target = Date.UTC(by, bm - 1, bd) - PKT_OFFSET_MS;   // 12 Dec 2026, 00:00 PKT
+    const target = Date.UTC(by, bm - 1, bd) - PKT_OFFSET_MS;
     let diff = Math.max(0, target - Date.now());
     const days = Math.floor(diff / 86400000);
     diff %= 86400000;
@@ -298,20 +567,21 @@
     $('hours').textContent = pad(hours);
     $('minutes').textContent = pad(minutes);
     $('seconds').textContent = pad(seconds);
+
+    if (isBirthdayUnlocked()) {
+      $('eyebrow').textContent = 'Today is the day';
+      $('subtitle').innerHTML = 'Happy Birthday, <strong>12 December 2026</strong>';
+      $('countdown-section').hidden = true;
+      $('quote-note').textContent = 'Your final birthday message has arrived.';
+      $('feast-section').hidden = false;
+      if (!feastRendered) {
+        renderMeals();
+        feastRendered = true;
+      }
+    }
   }
 
   // ---- Notifications -------------------------------------------------------
-  // GitHub Pages is static, so notifications come from the browser while the
-  // page is open or the browser is running. The daily quote is sent once per
-  // PKT day, at the first moment the page runs after 12:00 AM PKT.
-
-  function getStored(key) {
-    try { return localStorage.getItem(key); } catch (e) { return null; }
-  }
-  function setStored(key, value) {
-    try { localStorage.setItem(key, value); } catch (e) { /* storage blocked */ }
-  }
-
   function notificationsAllowed() {
     return 'Notification' in window && Notification.permission === 'granted';
   }
@@ -330,12 +600,10 @@
       new Notification(title, { body, tag: 'daily-quote' });
       return true;
     } catch (e) {
-      console.warn('Notification failed', e);
       return false;
     }
   }
 
-  // Sends today's quote once per PKT day.
   async function notifyIfNewDay() {
     if (!notificationsAllowed()) return;
     const key = pktKey();
@@ -343,13 +611,13 @@
     if (await sendQuoteNotification()) setStored(NOTIFIED_KEY, key);
   }
 
-  // Wakes up at the next 12:00 AM PKT while the page stays open.
   function scheduleMidnight() {
     const [y, m, d] = pktToday();
     const nextMidnight = Date.UTC(y, m - 1, d + 1) - PKT_OFFSET_MS;
     const wait = Math.max(1000, nextMidnight - Date.now() + 1000);
     setTimeout(() => {
       renderQuote();
+      renderCountdown();
       notifyIfNewDay();
       scheduleMidnight();
     }, Math.min(wait, 2147483647));
@@ -357,7 +625,6 @@
 
   function setStatus(text) { $('status').textContent = text; }
 
-  // The card is optional: it can be skipped, and it comes back after a few days.
   const SNOOZE_KEY = 'alishba-birthday-prompt-snoozed-until';
   const SNOOZE_DAYS = 3;
 
@@ -399,7 +666,7 @@
 
   async function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
-    try { await navigator.serviceWorker.register('sw.js'); } catch (e) { console.warn(e); }
+    try { await navigator.serviceWorker.register('sw.js'); } catch (e) {}
   }
 
   // ---- Start ---------------------------------------------------------------
@@ -415,14 +682,13 @@
   });
 
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) { renderQuote(); notifyIfNewDay(); }
+    if (!document.hidden) { renderQuote(); renderCountdown(); notifyIfNewDay(); }
   });
 
   renderQuote();
   renderCountdown();
   setInterval(() => {
     renderCountdown();
-    // Refresh the quote if the PKT day changed while the page was open.
     if ($('quote-text').textContent !== QUOTES[quoteIndex()]) renderQuote();
   }, 1000);
 
